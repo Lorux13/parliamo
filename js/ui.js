@@ -91,7 +91,8 @@ export function renderScene(sentence, small = false) {
 
 export function tileEl(t, extra = '') {
   let pic;
-  if (t.role === 'come' && t.color) pic = h('span', { class: 'emoji' }, h('span', { class: 'blob', style: { background: t.color, width: '54px', height: '54px' } }));
+  if (t.role === 'come' && t.fx) pic = h('span', { class: 'emoji' }, E('🔵', 'fx-' + t.fx));
+  else if (t.role === 'come' && t.color) pic = h('span', { class: 'emoji' }, h('span', { class: 'blob', style: { background: t.color, width: '54px', height: '54px' } }));
   else if (t.role === 'chi' && t.count > 1) pic = E(t.emoji.repeat(Math.min(t.count, 3)));
   else if (t.role === 'dove') pic = E(PREP_ICON[t.prep] + t.emoji);
   else pic = E(t.emoji);

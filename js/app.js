@@ -105,7 +105,12 @@ async function runTappa(t) {
   const level = t.k === 's' ? t.lvl : maxLevelBefore(t.idx);
   const mk = () => makeSentence(level, knownAll);
   const sentences = [];
-  for (let k = 0; k < 60 && sentences.length < 10; k++) { const s = mk(); if (s && !sentences.some((x) => x.text === s.text)) sentences.push(s); }
+  // Prima le frasi che usano le parole nuove della tappa, poi le altre
+  const fresh = new Set(t.items || []);
+  const pool = [];
+  for (let k = 0; k < 120; k++) { const s = mk(); if (s && !pool.some((x) => x.text === s.text)) pool.push(s); }
+  const uses = (s) => s.tiles.some((x) => fresh.has(x.id));
+  for (const s of [...pool.filter(uses), ...pool.filter((s) => !uses(s))]) if (sentences.length < 10) sentences.push(s);
   const extraPool = [...knownAll].map((id) => ITEMS[id]).filter(Boolean);
 
   const bar = h('div');

@@ -231,7 +231,8 @@ export async function scene(ctx) {
 export async function build(ctx) {
   const { stage } = ctx;
   let mistakes = 0;
-  const list = ctx.sentences.slice(-5);
+  // Nelle tappe di parole si usano le frasi con le parole nuove (sono in testa)
+  const list = ctx.items.length ? ctx.sentences.slice(0, 4) : ctx.sentences.slice(-5);
   for (let i = 0; i < list.length; i++) {
     const s = list[i];
     ctx.progress(i / list.length);
@@ -241,18 +242,19 @@ export async function build(ctx) {
       const ask = () => say(s.text);
       const slots = s.tiles.map((t) => h('div', { class: 'slot ' + t.role }));
       const pool = s.tiles.map((t) => ({ t, real: true }));
-      if (s.level >= 2) {
-        for (let k = 0; k < 30; k++) {
-          const o = ctx.makeSentence();
-          const cand = o && o.tiles.find((x) => x.emoji !== '🟰' && !s.tiles.some((y) => y.text === x.text || y.emoji === x.emoji));
-          if (cand) { pool.push({ t: cand, real: false }); break; }
-        }
+      // Icone sbagliate in mezzo: 1 nelle frasi corte, 2 in quelle lunghe
+      const nWrong = s.tiles.length <= 2 ? 1 : 2;
+      for (let k = 0; k < 60 && pool.length < s.tiles.length + nWrong; k++) {
+        const o = ctx.makeSentence();
+        const cand = o && o.tiles.find((x) => x.emoji !== '🟰' && !pool.some((y) => y.t.text === x.text || y.t.emoji === x.emoji));
+        if (cand) pool.push({ t: cand, real: false });
       }
       const tilesWrap = h('div', { class: 'tiles' });
       const top = h('div', { class: 'prompt-row' }, speakerBtn(ask));
       stage.append(top, h('div', { class: 'slots' }, slots), tilesWrap);
       for (const p of shuffle(pool)) {
         const el = tileEl(p.t);
+        el.querySelector('.t').style.display = 'none'; // solo icone: il bambino non legge
         el.addEventListener('click', async () => {
           const expected = s.tiles[pos];
           if (expected && p.t.text === expected.text && p.real !== false) {

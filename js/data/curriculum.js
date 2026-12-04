@@ -55,7 +55,9 @@ export const WORLDS = WORLDS_DEF.map((w, wi) => {
     if (s.k === 'w') {
       t.items = PARTS[s.cat][s.part];
       t.icon = cat.icon; t.color = cat.color; t.title = cat.name;
-      t.acts = ['learn', 'find', 'memory', 'speak'];
+      // Dalla 4a tappa ogni gruppo di parole finisce costruendo frasi con le icone
+      t.acts = TAPPE.length < 3 ? ['learn', 'find', 'memory', 'speak']
+        : TAPPE.length % 3 === 0 ? ['learn', 'find', 'memory', 'build', 'speak'] : ['learn', 'find', 'build', 'speak'];
     } else if (s.k === 's') {
       t.icon = '💬'; t.color = '#26a69a'; t.title = 'Frasi: ' + LEVEL_INFO[s.lvl].name;
       t.acts = ['listen', 'scene', 'build', 'speakS'];

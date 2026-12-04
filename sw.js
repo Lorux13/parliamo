@@ -1,6 +1,6 @@
 // Service worker: l'app funziona anche senza internet.
 // Cambia VERSION a ogni aggiornamento per forzare il nuovo download.
-const VERSION = 'parliamo-v2';
+const VERSION = 'parliamo-v3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/ui.js', './js/audio.js', './js/store.js', './js/activities.js',

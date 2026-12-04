@@ -160,18 +160,20 @@ export const VERBS = [
   { id: 'costruire', e: '🏗️', c: C('costruisco costruisci costruisce costruiamo costruite costruiscono'), subj: ['p'], obj: ['castello', 'casa', 'robot', 'razzo', 'ponte', 'macchinina', 'trenino', 'aquilone'], det: 'indef' },
   { id: 'guardare', e: '👀', c: C('guardo guardi guarda guardiamo guardate guardano'), subj: ['p', 'a'], not: ['w'], obj: ['televisione', 'sole', 'luna', 'stella', 'arcobaleno', 'mare', ...ANIMALS.slice(0, 20), ...VEHICLES.slice(0, 10)] },
   { id: 'giocare', e: '🎲', c: C('gioco giochi gioca giochiamo giocate giocano'), subj: ['p'], obj: ['basket', 'calcio', 'tennis', 'ping pong', 'bowling'], prep: 'a', det: 'none' },
-  { id: 'giocare con', e: '🎲', c: C('gioco giochi gioca giochiamo giocate giocano'), subj: ['p', 'pet'], obj: [...TOYS, 'gomitolo'], prep: 'con' },
+  { id: 'giocare con', vague: true, e: '🎲', c: C('gioco giochi gioca giochiamo giocate giocano'), subj: ['p', 'pet'], obj: [...TOYS, 'gomitolo'], prep: 'con' },
   { id: 'lanciare', e: '🤾', c: C('lancio lanci lancia lanciamo lanciate lanciano'), subj: ['p'], obj: ['palla', 'dado', 'palloncino', 'osso', 'aquilone'] },
-  { id: 'prendere', e: '🫳', c: C('prendo prendi prende prendiamo prendete prendono'), subj: ['p', 'a'], not: ['w'], obj: [...TOYS, 'gomitolo', 'osso', 'mela', 'banana', 'biscotto', 'caramella', 'chiave', 'ombrello'] },
+  { id: 'prendere', vague: true, e: '🫳', c: C('prendo prendi prende prendiamo prendete prendono'), subj: ['p', 'a'], not: ['w'], obj: [...TOYS, 'gomitolo', 'osso', 'mela', 'banana', 'biscotto', 'caramella', 'chiave', 'ombrello'] },
   { id: 'abbracciare', e: '🤗', c: C('abbraccio abbracci abbraccia abbracciamo abbracciate abbracciano'), subj: ['p'], obj: ['mamma', 'papà', 'nonno', 'nonna', 'neonato', 'amico', 'gatto', 'cane', 'coniglio', 'orsacchiotto', 'panda', 'koala'] },
-  { id: 'cercare', e: '🔍', c: C('cerco cerchi cerca cerchiamo cercate cercano'), subj: ['p', 'a'], not: ['w'], obj: [...TOYS, 'gatto', 'cane', 'chiave', 'tesoro', 'scarpa', 'calzino', 'occhiali', 'uovo', 'osso', 'formaggio', 'telefono', 'zaino'] },
+  { id: 'cercare', vague: true, e: '🔍', c: C('cerco cerchi cerca cerchiamo cercate cercano'), subj: ['p', 'a'], not: ['w'], obj: [...TOYS, 'gatto', 'cane', 'chiave', 'tesoro', 'scarpa', 'calzino', 'occhiali', 'uovo', 'osso', 'formaggio', 'telefono', 'zaino'] },
   { id: 'lavare', e: '🧽', c: C('lavo lavi lava laviamo lavate lavano'), subj: ['p'], obj: ['macchina', 'cane', 'maglietta', 'scarpa', 'ciotola', 'bicicletta', 'moto', 'camion', 'pantaloni', 'calzino'] },
   { id: 'guidare', e: '🚘', c: C('guido guidi guida guidiamo guidate guidano'), subj: ['p'], obj: VEHICLES.filter((v) => v !== 'bicicletta' && v !== 'monopattino') },
   { id: 'aprire', e: '🔓', c: C('apro apri apre apriamo aprite aprono'), subj: ['p'], obj: ['porta', 'finestra', 'regalo', 'scatola', 'libro', 'ombrello', 'zaino', 'quaderno'] },
   { id: 'suonare', e: '🎶', c: C('suono suoni suona suoniamo suonate suonano'), subj: ['p'], obj: ['chitarra', 'tamburo', 'tromba', 'campanella'] },
-  { id: 'avere', e: '🫴', c: C('ho hai ha abbiamo avete hanno'), subj: ['p', 'a'], obj: [...TOYS, ...CLOTHES], det: 'indef' },
-  { id: 'mettere', e: '🧥', c: C('metto metti mette mettiamo mettete mettono'), subj: ['p'], obj: CLOTHES },
+  { id: 'avere', vague: true, e: '🫴', c: C('ho hai ha abbiamo avete hanno'), subj: ['p', 'a'], obj: [...TOYS, ...CLOTHES], det: 'indef' },
+  { id: 'mettere', vague: true, e: '🧥', c: C('metto metti mette mettiamo mettete mettono'), subj: ['p'], obj: CLOTHES },
 ];
+// Verbi con un'icona chiara: gli unici usati nelle frasi
+const ACTIVE = VERBS.filter((v) => !v.vague);
 export const VERB = Object.fromEntries(VERBS.map((v) => [v.id, v]));
 const canSubj = (v, id) => v.subj.some((t) => has(id, t)) && !(v.not || []).some((t) => has(id, t));
 
@@ -240,14 +242,14 @@ export function makeSentence(level, known) {
     let tiles = [];
     switch (level) {
       case 1: { // chi + fa
-        const v = pick(VERBS.filter((x) => !x.obj));
+        const v = pick(ACTIVE.filter((x) => !x.obj));
         const s = subjFor(v); if (!s.length) continue;
         const subj = ITEMS[pick(s)];
         tiles = [nounTile('chi', subj, {}), verbTile(v, 2)];
         break;
       }
       case 2: { // chi + fa + cosa
-        const v = pick(VERBS.filter((x) => x.obj));
+        const v = pick(ACTIVE.filter((x) => x.obj));
         const s = subjFor(v); const o = kn(v.obj); if (!s.length || !o.length) continue;
         tiles = [nounTile('chi', ITEMS[pick(s)], {}), verbTile(v, 2), objTile(v, ITEMS[pick(o)])];
         break;
@@ -267,7 +269,7 @@ export function makeSentence(level, known) {
         break;
       }
       case 4: { // chi + fa + cosa + com'è
-        const v = pick(VERBS.filter((x) => x.obj && x.det !== 'none'));
+        const v = pick(ACTIVE.filter((x) => x.obj && x.det !== 'none'));
         const s = subjFor(v); const o = kn(v.obj).filter((id) => adjFor(id).length);
         if (!s.length || !o.length) continue;
         const obj = ITEMS[pick(o)]; const adj = pick(adjFor(obj.id));
@@ -278,7 +280,7 @@ export function makeSentence(level, known) {
       }
       case 5: { // plurali e numeri
         const withObj = Math.random() < 0.5;
-        const v = pick(VERBS.filter((x) => withObj ? x.obj && x.id !== 'giocare' : !x.obj));
+        const v = pick(ACTIVE.filter((x) => withObj ? x.obj && x.id !== 'giocare' : !x.obj));
         const s = subjFor(v).filter((id) => ITEMS[id].pl && ITEMS[id].pl !== ITEMS[id].word);
         if (!s.length) continue;
         const subj = ITEMS[pick(s)];
@@ -300,7 +302,7 @@ export function makeSentence(level, known) {
           break;
         }
         const pr = pick([['io', 0, '🙋'], ['tu', 1, '👉'], ['noi', 3, '👨‍👩‍👦']]);
-        const v = pick(VERBS.filter((x) => x.subj.includes('p') || x.subj.includes('sing') || x.subj.includes('swim')));
+        const v = pick(ACTIVE.filter((x) => x.subj.includes('p') || x.subj.includes('sing') || x.subj.includes('swim')));
         tiles = [tile('chi', pr[0], { emoji: pr[2] }), verbTile(v, pr[1])];
         if (v.obj) { const o = kn(v.obj); if (!o.length) continue; tiles.push(objTile(v, ITEMS[pick(o)])); }
         break;
