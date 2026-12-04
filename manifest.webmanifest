@@ -1,0 +1,17 @@
+{
+  "name": "Parliamo! – Impara l'italiano",
+  "short_name": "Parliamo!",
+  "description": "Impara a parlare italiano giocando: parole, frasi e disegni per bambini.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#9ee0ff",
+  "theme_color": "#9ee0ff",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
