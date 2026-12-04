@@ -10,10 +10,10 @@
 
 export const CATEGORIES = [
   { id: 'saluti', name: 'Saluti', icon: '👋', color: '#ff8a65', type: 'phrase', items: [
-    'ciao|👋', 'buongiorno|🌅', 'buonanotte|🌜', 'grazie|🙏', 'per favore|🥺', 'prego|😊',
-    'sì|👍', 'no|👎', 'scusa|😅', 'evviva!|🎉', 'aiuto!|🆘', 'ti voglio bene|🥰',
-    'come stai?|🙂', 'sto bene|😄', 'ho fame|🤤', 'ho sete|🚰', 'ho sonno|🥱', 'mi piace|😍',
-    'non mi piace|🤢', 'arrivederci|🖐️', 'a domani|📅', 'buon appetito|🍽️', 'bravo!|👏', 'andiamo!|🏃‍♂️',
+    'ciao|👋', 'buongiorno|🌅', 'buonanotte|🛌', 'grazie|🙏', 'per favore|🤲', 'prego|💁',
+    'sì|👍', 'no|🙅', 'scusa|🙇', 'evviva!|🎉', 'aiuto!|🆘', 'ti voglio bene|🥰',
+    'come stai?|🙂❓', 'sto bene|😄👍', 'ho fame|😋🍽️', 'ho sete|🥵💧', 'ho sonno|🥱', 'mi piace|😍👍',
+    'non mi piace|🤢👎', 'arrivederci|👋🚪', 'a domani|👋🌅', 'buon appetito|🍽️', 'bravo!|👏', 'andiamo!|🏃‍♂️',
   ]},
   { id: 'persone', name: 'Persone', icon: '👨‍👩‍👦', color: '#f06292', type: 'noun', items: [
     'mamma|f|👩', 'papà|m|👨|=', 'bambino|m|👦', 'bambina|f|👧', 'neonato|m|👶', 'nonno|m|👴',
@@ -54,7 +54,7 @@ export const CATEGORIES = [
   { id: 'corpo', name: 'Il corpo', icon: '🖐️', color: '#ec407a', type: 'noun', items: [
     'occhio|m|👁️|occhi', 'orecchio|m|👂|orecchie:f', 'naso|m|👃', 'bocca|f|👄|bocche', 'dente|m|🦷', 'lingua|f|👅',
     'mano|f|✋|mani', 'piede|m|🦶', 'gamba|f|🦵', 'braccio|m|💪|braccia:f', 'cuore|m|❤️', 'cervello|m|🧠',
-    'testa|f|🗣️', 'capelli|mp|💇', 'unghie|fp|💅', 'pancia|f|🤰|pance',
+    'testa|f|💆', 'capelli|mp|💇', 'unghie|fp|💅',
   ]},
   { id: 'casa', name: 'La casa', icon: '🏠', color: '#8d6e63', type: 'noun', items: [
     'casa|f|🏠', 'porta|f|🚪', 'finestra|f|🪟', 'letto|m|🛏️', 'divano|m|🛋️', 'sedia|f|🪑',
@@ -75,8 +75,8 @@ export const CATEGORIES = [
   ]},
   { id: 'sport', name: 'Basket e sport', icon: '🏀', color: '#fb8c00', type: 'noun', items: [
     'basket|m|🏀|-', 'calcio|m|⚽|-', 'tennis|m|🎾|-', 'nuoto|m|🏊|-', 'sci|m|🎿|=', 'pattini|mp|⛸️',
-    'karate|m|🥋|-', 'canestro|m|🥅', 'coppa|f|🏆', 'medaglia|f|🥇', 'campione|m|🏅', 'corsa|f|🏃',
-    'ping pong|m|🏓|-', 'bowling|m|🎳|-', 'bicicletta|f|🚲', 'skateboard|m|🛹|=', 'fischietto|m|📣', 'squadra|f|🤝',
+    'karate|m|🥋|-', 'coppa|f|🏆', 'medaglia|f|🥇', 'campione|m|🏅', 'corsa|f|🏃',
+    'ping pong|m|🏓|-', 'bowling|m|🎳|-', 'bicicletta|f|🚲', 'skateboard|m|🛹|=',
   ]},
   { id: 'natura', name: 'Natura e tempo', icon: '🌈', color: '#29b6f6', type: 'noun', items: [
     'sole|m|☀️', 'luna|f|🌙', 'stella|f|⭐', 'nuvola|f|☁️', 'pioggia|f|🌧️|piogge', 'neve|f|❄️|-',
@@ -116,14 +116,14 @@ export const CATEGORIES = [
   { id: 'aggettivi', name: 'Com\'è?', icon: '📏', color: '#4db6ac', type: 'adj', items: [
     'grande|=|grandi|grandi|🐶|big', 'piccolo|piccola|piccoli|piccole|🐶|small', 'caldo|calda|caldi|calde|🥵',
     'freddo|fredda|freddi|fredde|🥶', 'veloce|=|veloci|veloci|🏎️', 'lento|lenta|lenti|lente|🐌',
-    'buono|buona|buoni|buone|😋', 'sporco|sporca|sporchi|sporche|💩', 'pulito|pulita|puliti|pulite|✨',
+    'buono|buona|buoni|buone|😋', 'sporco|sporca|sporchi|sporche|🗑️', 'pulito|pulita|puliti|pulite|✨',
     'forte|=|forti|forti|🏋️', 'bello|bella|belli|belle|🌟', 'nuovo|nuova|nuovi|nuove|🆕',
   ]},
   { id: 'azioni', name: 'Azioni', icon: '🏃', color: '#ff7043', type: 'verb', items: [
     'mangiare|😋', 'bere|🥤', 'dormire|😴', 'correre|🏃', 'saltare|🤸', 'nuotare|🏊‍♂️',
     'volare|🕊️', 'ballare|💃', 'cantare|🎤', 'ridere|😂', 'piangere|😭', 'camminare|🚶',
     'leggere|📚', 'disegnare|🎨', 'costruire|🏗️', 'guardare|👀', 'giocare|🎲', 'lanciare|🤾',
-    'abbracciare|🤗', 'cercare|🔍', 'lavare|🧽', 'guidare|🚘', 'aprire|📭', 'suonare|🎶',
+    'abbracciare|🤗', 'cercare|🔍', 'lavare|🧽', 'guidare|🚘', 'aprire|🔓', 'suonare|🎶',
     'ruggire|🦖', 'miagolare|😺',
   ]},
 ];

@@ -167,7 +167,7 @@ export const VERBS = [
   { id: 'cercare', e: '🔍', c: C('cerco cerchi cerca cerchiamo cercate cercano'), subj: ['p', 'a'], not: ['w'], obj: [...TOYS, 'gatto', 'cane', 'chiave', 'tesoro', 'scarpa', 'calzino', 'occhiali', 'uovo', 'osso', 'formaggio', 'telefono', 'zaino'] },
   { id: 'lavare', e: '🧽', c: C('lavo lavi lava laviamo lavate lavano'), subj: ['p'], obj: ['macchina', 'cane', 'maglietta', 'scarpa', 'ciotola', 'bicicletta', 'moto', 'camion', 'pantaloni', 'calzino'] },
   { id: 'guidare', e: '🚘', c: C('guido guidi guida guidiamo guidate guidano'), subj: ['p'], obj: VEHICLES.filter((v) => v !== 'bicicletta' && v !== 'monopattino') },
-  { id: 'aprire', e: '📭', c: C('apro apri apre apriamo aprite aprono'), subj: ['p'], obj: ['porta', 'finestra', 'regalo', 'scatola', 'libro', 'ombrello', 'zaino', 'quaderno'] },
+  { id: 'aprire', e: '🔓', c: C('apro apri apre apriamo aprite aprono'), subj: ['p'], obj: ['porta', 'finestra', 'regalo', 'scatola', 'libro', 'ombrello', 'zaino', 'quaderno'] },
   { id: 'suonare', e: '🎶', c: C('suono suoni suona suoniamo suonate suonano'), subj: ['p'], obj: ['chitarra', 'tamburo', 'tromba', 'campanella'] },
   { id: 'avere', e: '🫴', c: C('ho hai ha abbiamo avete hanno'), subj: ['p', 'a'], obj: [...TOYS, ...CLOTHES], det: 'indef' },
   { id: 'mettere', e: '🧥', c: C('metto metti mette mettiamo mettete mettono'), subj: ['p'], obj: CLOTHES },
