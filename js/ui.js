@@ -1,7 +1,6 @@
 // Elementi di interfaccia riutilizzabili
 import { record, say, playUrl, micSupported, sfx } from './audio.js';
 import { state, save } from './store.js';
-import { PREP_ICON } from './data/grammar.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -18,7 +17,14 @@ export function h(tag, attrs = {}, ...kids) {
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(kid));
   return el;
 }
-export const E = (emoji, cls = '') => h('span', { class: 'emoji ' + cls }, emoji);
+const SEG = new Intl.Segmenter('it', { granularity: 'grapheme' });
+// Le icone doppie (es. bocca + forchetta) vengono rimpicciolite per stare insieme
+export const E = (emoji, cls = '') => h('span', { class: 'emoji ' + cls + ([...SEG.segment(emoji)].length > 1 ? ' duo' : '') }, emoji);
+
+// Grande / piccolo: due quadrati, con quello giusto colorato
+export const sizePic = (fx) => h('span', { class: 'size-pic ' + fx }, h('i', { class: 'a' }), h('i', { class: 'b' }));
+// Sopra / sotto / dentro: una palla rispetto a una scatola
+export const prepPic = (prep) => h('span', { class: 'prep-pic ' + prep }, h('i', { class: 'box' }), h('i', { class: 'ball' }));
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -31,7 +37,7 @@ export function itemPic(item) {
     return h('div', { class: 'number-pic' }, h('div', { class: 'digit' }, String(item.n)), dots);
   }
   if (item.color) return h('span', { class: 'blob', style: { background: item.color } });
-  if (item.fx) return E(item.emoji, 'fx-' + item.fx);
+  if (item.fx) return sizePic(item.fx);
   return E(item.emoji);
 }
 
@@ -59,7 +65,7 @@ export function renderScene(sentence, small = false) {
     const place = h('span', { class: 'place ' + dove.prep },
       h('span', { class: 'p-big' }, E(dove.emoji)),
       h('span', { class: 'p-sub' }, multi(chi.emoji, chi.count)));
-    sc.append(h('div', { class: 'part' }, place), h('div', { class: 'part' }, E(PREP_ICON[dove.prep], 'heart')));
+    sc.append(h('div', { class: 'part' }, place), h('div', { class: 'part' }, prepPic(dove.prep)));
     return sc;
   }
   if (chi) {
@@ -69,7 +75,7 @@ export function renderScene(sentence, small = false) {
   if (fa) {
     if (fa.emoji === '🟰') {
       if (come) {
-        const pic = come.color ? h('span', { class: 'blob', style: { background: come.color } }) : E(come.emoji);
+        const pic = come.color ? h('span', { class: 'blob', style: { background: come.color } }) : come.fx ? sizePic(come.fx) : E(come.emoji);
         sc.append(h('div', { class: 'part' }, h('span', { class: 'equals' }, '='), pic));
       }
     } else {
@@ -91,10 +97,11 @@ export function renderScene(sentence, small = false) {
 
 export function tileEl(t, extra = '') {
   let pic;
-  if (t.role === 'come' && t.fx) pic = h('span', { class: 'emoji' }, E('🔵', 'fx-' + t.fx));
-  else if (t.role === 'come' && t.color) pic = h('span', { class: 'emoji' }, h('span', { class: 'blob', style: { background: t.color, width: '54px', height: '54px' } }));
-  else if (t.role === 'chi' && t.count > 1) pic = E(t.emoji.repeat(Math.min(t.count, 3)));
-  else if (t.role === 'dove') pic = E(PREP_ICON[t.prep] + t.emoji);
+  if (t.role === 'come' && t.color) pic = h('span', { class: 'emoji' }, h('span', { class: 'blob', style: { background: t.color, width: '54px', height: '54px' } }));
+  else if (t.role === 'come' && t.fx) pic = h('span', { class: 'emoji' }, sizePic(t.fx));
+  else if (t.role === 'dove') pic = h('span', { class: 'pair' }, prepPic(t.prep), E(t.emoji));
+  else if (t.emoji === '🟰') pic = h('span', { class: 'emoji equals-sign' }, '=');
+  else if (t.count > 1) pic = h('span', { class: 'many' }, Array.from({ length: t.count }, () => t.emoji).join(''));
   else pic = E(t.emoji);
   return h('button', { class: `tile ${t.role} ${extra}` }, pic, h('span', { class: 't' }, t.text));
 }

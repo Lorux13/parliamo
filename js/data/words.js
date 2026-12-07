@@ -10,26 +10,26 @@
 
 export const CATEGORIES = [
   { id: 'saluti', name: 'Saluti', icon: '👋', color: '#ff8a65', type: 'phrase', items: [
-    'ciao|👋', 'buongiorno|🌅', 'buonanotte|🛌', 'grazie|🙏', 'per favore|🤲', 'prego|💁',
-    'sì|👍', 'no|🙅', 'scusa|🙇', 'evviva!|🎉', 'aiuto!|🆘', 'ti voglio bene|🥰',
-    'come stai?|🙂❓', 'sto bene|😄👍', 'ho fame|😋🍽️', 'ho sete|🥵💧', 'ho sonno|🥱', 'mi piace|😍👍',
-    'non mi piace|🤢👎', 'arrivederci|👋🚪', 'a domani|👋🌅', 'buon appetito|🍽️', 'bravo!|👏', 'andiamo!|🏃‍♂️',
+    'ciao|👋', 'buongiorno|🌅', 'buonanotte|🛌', 'grazie|🙏',
+    'sì|👍', 'no|🙅', 'evviva!|🎉', 'ti voglio bene|🥰',
+    'ho fame|😋🍽️', 'mi piace|😍👍',
+    'non mi piace|🤢👎', 'bravo!|👏',
   ]},
   { id: 'persone', name: 'Persone', icon: '👨‍👩‍👦', color: '#f06292', type: 'noun', items: [
     'mamma|f|👩', 'papà|m|👨|=', 'bambino|m|👦', 'bambina|f|👧', 'neonato|m|👶', 'nonno|m|👴',
     'nonna|f|👵', 'maestra|f|👩‍🏫', 'dottore|m|👨‍⚕️', 'pompiere|m|👨‍🚒', 'poliziotto|m|👮', 'cuoco|m|👨‍🍳|cuochi',
-    'contadino|m|👨‍🌾', 'astronauta|m|🧑‍🚀|astronauti', 're|m|🤴|=', 'regina|f|👸', 'pirata|m|🏴‍☠️|pirati', 'mago|m|🧙|maghi',
-    'supereroe|m|🦸', 'fantasma|m|👻|fantasmi', 'amico|m|🧑‍🤝‍🧑|amici', 'pagliaccio|m|🤡|pagliacci',
+    'contadino|m|👨‍🌾', 'astronauta|m|🧑‍🚀|astronauti', 're|m|🤴|=', 'regina|f|👸', 'mago|m|🧙|maghi',
+    'supereroe|m|🦸', 'fantasma|m|👻|fantasmi', 'pagliaccio|m|🤡|pagliacci',
   ]},
   { id: 'gatti', name: 'Gatti e animali di casa', icon: '🐱', color: '#ffb74d', type: 'noun', items: [
     'gatto|m|🐱', 'cane|m|🐶', 'coniglio|m|🐰|conigli', 'criceto|m|🐹', 'topo|m|🐭', 'pesce|m|🐟',
-    'pesciolino|m|🐠', 'pappagallo|m|🦜', 'tartaruga|f|🐢', 'cavallo|m|🐴', 'uccellino|m|🐦', 'gomitolo|m|🧶',
-    'ciotola|f|🥣', 'zampa|f|🐾', 'gatto nero|m|🐈‍⬛|gatti neri', 'cagnolino|m|🐕‍🦺',
+    'pappagallo|m|🦜', 'tartaruga|f|🐢', 'cavallo|m|🐴', 'uccellino|m|🐦', 'gomitolo|m|🧶',
+    'ciotola|f|🥣', 'gatto nero|m|🐈‍⬛|gatti neri',
   ]},
   { id: 'dinosauri', name: 'Dinosauri', icon: '🦖', color: '#66bb6a', type: 'noun', items: [
     'dinosauro|m|🦕', 'tirannosauro|m|🦖', 'uovo|m|🥚|uova:f', 'vulcano|m|🌋', 'osso|m|🦴|ossa:f', 'lucertola|f|🦎',
     'coccodrillo|m|🐊', 'drago|m|🐉|draghi', 'meteorite|m|☄️', 'roccia|f|🪨|rocce', 'palma|f|🌴', 'teschio|m|💀|teschi',
-    'museo|m|🏛️', 'fuoco|m|🔥|fuochi', 'pianta|f|🌿', 'caverna|f|🕳️',
+    'fuoco|m|🔥|fuochi',
   ]},
   { id: 'frutta', name: 'Frutta e verdura', icon: '🍎', color: '#ef5350', type: 'noun', items: [
     'mela|f|🍎', 'pera|f|🍐', 'banana|f|🍌', 'arancia|f|🍊|arance', 'limone|m|🍋', 'fragola|f|🍓',
@@ -42,7 +42,7 @@ export const CATEGORIES = [
     'biscotto|m|🍪', 'cioccolato|m|🍫|-', 'caramella|f|🍬', 'lecca-lecca|m|🍭|=', 'latte|m|🥛|-', 'acqua|f|💧|-',
     'succo|m|🧃|succhi', 'panino|m|🥪', 'hamburger|m|🍔|=', 'patatine|fp|🍟', 'pollo|m|🍗', 'miele|m|🍯|-',
     'burro|m|🧈|-', 'riso|m|🍚|-', 'zuppa|f|🍲', 'ciambella|f|🍩', 'popcorn|m|🍿|=', 'cornetto|m|🥐',
-    'frittella|f|🥞', 'tè|m|🍵|-',
+    'tè|m|🍵|-',
   ]},
   { id: 'colori', name: 'Colori', icon: '🎨', color: '#ab47bc', type: 'adj', items: [
     'rosso|rossa|rossi|rosse|🔴|#e53935', 'giallo|gialla|gialli|gialle|🟡|#fdd835', 'blu|=|=|=|🔵|#1e63d6',
@@ -54,7 +54,7 @@ export const CATEGORIES = [
   { id: 'corpo', name: 'Il corpo', icon: '🖐️', color: '#ec407a', type: 'noun', items: [
     'occhio|m|👁️|occhi', 'orecchio|m|👂|orecchie:f', 'naso|m|👃', 'bocca|f|👄|bocche', 'dente|m|🦷', 'lingua|f|👅',
     'mano|f|✋|mani', 'piede|m|🦶', 'gamba|f|🦵', 'braccio|m|💪|braccia:f', 'cuore|m|❤️', 'cervello|m|🧠',
-    'testa|f|💆', 'capelli|mp|💇', 'unghie|fp|💅',
+    'unghie|fp|💅',
   ]},
   { id: 'casa', name: 'La casa', icon: '🏠', color: '#8d6e63', type: 'noun', items: [
     'casa|f|🏠', 'porta|f|🚪', 'finestra|f|🪟', 'letto|m|🛏️', 'divano|m|🛋️', 'sedia|f|🪑',
@@ -65,24 +65,24 @@ export const CATEGORIES = [
   { id: 'vestiti', name: 'Vestiti', icon: '👕', color: '#5c6bc0', type: 'noun', items: [
     'maglietta|f|👕', 'pantaloni|mp|👖', 'vestito|m|👗', 'scarpa|f|👟', 'stivale|m|👢', 'calzino|m|🧦',
     'cappello|m|🧢', 'giacca|f|🧥|giacche', 'sciarpa|f|🧣', 'guanto|m|🧤', 'occhiali|mp|👓', 'costume|m|🩱',
-    'corona|f|👑', 'borsa|f|👜', 'cappello da cowboy|m|🤠|cappelli da cowboy', 'cravatta|f|👔',
+    'corona|f|👑', 'borsa|f|👜',
   ]},
   { id: 'giochi', name: 'Lego e giochi', icon: '🧱', color: '#e53935', type: 'noun', items: [
     'mattoncino|m|🧱', 'castello|m|🏰', 'robot|m|🤖|=', 'razzo|m|🚀', 'orsacchiotto|m|🧸', 'palla|f|🏐',
-    'puzzle|m|🧩|=', 'aquilone|m|🪁', 'trenino|m|🚂', 'macchinina|f|🏎️', 'dado|m|🎲', 'pastelli|mp|🖍️',
+    'puzzle|m|🧩|=', 'aquilone|m|🪁', 'macchinina|f|🏎️', 'dado|m|🎲', 'pastelli|mp|🖍️',
     'videogioco|m|🎮|videogiochi', 'pennello|m|🖌️', 'tamburo|m|🥁', 'chitarra|f|🎸', 'tromba|f|🎺', 'ponte|m|🌉',
-    'yo-yo|m|🪀|=', 'magia|f|🪄|magie', 'tesoro|m|💎', 'bolla|f|🫧',
+    'yo-yo|m|🪀|=', 'bolla|f|🫧',
   ]},
   { id: 'sport', name: 'Basket e sport', icon: '🏀', color: '#fb8c00', type: 'noun', items: [
-    'basket|m|🏀|-', 'calcio|m|⚽|-', 'tennis|m|🎾|-', 'nuoto|m|🏊|-', 'sci|m|🎿|=', 'pattini|mp|⛸️',
-    'karate|m|🥋|-', 'coppa|f|🏆', 'medaglia|f|🥇', 'campione|m|🏅', 'corsa|f|🏃',
+    'basket|m|🏀|-', 'calcio|m|⚽|-', 'tennis|m|🎾|-', 'sci|m|🎿|=', 'pattini|mp|⛸️',
+    'karate|m|🥋|-', 'coppa|f|🏆', 'medaglia|f|🥇',
     'ping pong|m|🏓|-', 'bowling|m|🎳|-', 'bicicletta|f|🚲', 'skateboard|m|🛹|=',
   ]},
   { id: 'natura', name: 'Natura e tempo', icon: '🌈', color: '#29b6f6', type: 'noun', items: [
     'sole|m|☀️', 'luna|f|🌙', 'stella|f|⭐', 'nuvola|f|☁️', 'pioggia|f|🌧️|piogge', 'neve|f|❄️|-',
     'arcobaleno|m|🌈', 'fiore|m|🌼', 'albero|m|🌳', 'foglia|f|🍃|foglie', 'mare|m|🌊', 'montagna|f|⛰️',
-    'spiaggia|f|🏖️|spiagge', 'vento|m|💨', 'fulmine|m|⚡', 'erba|f|🌱|-', 'mondo|m|🌍', 'conchiglia|f|🐚|conchiglie',
-    'tulipano|m|🌷', 'girasole|m|🌻', 'cactus|m|🌵|=', 'isola|f|🏝️',
+    'spiaggia|f|🏖️|spiagge', 'fulmine|m|⚡', 'mondo|m|🌍', 'conchiglia|f|🐚|conchiglie',
+    'tulipano|m|🌷', 'girasole|m|🌻', 'cactus|m|🌵|=',
   ]},
   { id: 'selvatici', name: 'Animali della giungla e del mare', icon: '🦁', color: '#ffca28', type: 'noun', items: [
     'leone|m|🦁', 'tigre|f|🐯', 'elefante|m|🐘', 'giraffa|f|🦒', 'scimmia|f|🐵|scimmie', 'orso|m|🐻',
@@ -104,27 +104,25 @@ export const CATEGORIES = [
   { id: 'citta', name: 'Scuola e città', icon: '🏫', color: '#7e57c2', type: 'noun', items: [
     'scuola|f|🏫', 'libro|m|📖', 'quaderno|m|📓', 'matita|f|✏️', 'penna|f|🖊️', 'forbici|fp|✂️',
     'righello|m|📏', 'zaino|m|🎒', 'computer|m|💻|=', 'mappa|f|🗺️', 'lettera|f|✉️', 'campanella|f|🔔',
-    'parco|m|🏞️|parchi', 'ospedale|m|🏥', 'negozio|m|🏪|negozi', 'chiesa|f|⛪|chiese', 'città|f|🏙️|=', 'stazione|f|🚉',
+    'ospedale|m|🏥', 'chiesa|f|⛪|chiese', 'città|f|🏙️|=',
     'circo|m|🎪|circhi', 'tenda|f|⛺', 'carrello|m|🛒', 'fontana|f|⛲',
   ]},
   { id: 'emozioni', name: 'Emozioni', icon: '😀', color: '#ffd54f', type: 'adj', items: [
     'felice|=|felici|felici|😀', 'triste|=|tristi|tristi|😢', 'arrabbiato|arrabbiata|arrabbiati|arrabbiate|😠',
     'stanco|stanca|stanchi|stanche|🥱', 'spaventato|spaventata|spaventati|spaventate|😱', 'sorpreso|sorpresa|sorpresi|sorprese|😮',
-    'malato|malata|malati|malate|🤒', 'innamorato|innamorata|innamorati|innamorate|😍', 'buffo|buffa|buffi|buffe|🤪',
-    'tranquillo|tranquilla|tranquilli|tranquille|😌',
+    'malato|malata|malati|malate|🤒', 'innamorato|innamorata|innamorati|innamorate|😍',
   ]},
   { id: 'aggettivi', name: 'Com\'è?', icon: '📏', color: '#4db6ac', type: 'adj', items: [
-    'grande|=|grandi|grandi|🐶|big', 'piccolo|piccola|piccoli|piccole|🐶|small', 'caldo|calda|caldi|calde|🥵',
-    'freddo|fredda|freddi|fredde|🥶', 'veloce|=|veloci|veloci|🏎️', 'lento|lenta|lenti|lente|🐌',
-    'buono|buona|buoni|buone|😋', 'sporco|sporca|sporchi|sporche|🗑️', 'pulito|pulita|puliti|pulite|✨',
-    'forte|=|forti|forti|🏋️', 'bello|bella|belli|belle|🌟', 'nuovo|nuova|nuovi|nuove|🆕',
+    'grande|=|grandi|grandi|⬛|big', 'piccolo|piccola|piccoli|piccole|▪️|small', 'caldo|calda|caldi|calde|🥵',
+    'freddo|fredda|freddi|fredde|🥶', 'veloce|=|veloci|veloci|🏃💨',
+    'buono|buona|buoni|buone|😋',
+    'forte|=|forti|forti|🏋️',
   ]},
   { id: 'azioni', name: 'Azioni', icon: '🏃', color: '#ff7043', type: 'verb', items: [
-    'mangiare|😋', 'bere|🥤', 'dormire|😴', 'correre|🏃', 'saltare|🤸', 'nuotare|🏊‍♂️',
-    'volare|🕊️', 'ballare|💃', 'cantare|🎤', 'ridere|😂', 'piangere|😭', 'camminare|🚶',
-    'leggere|📚', 'disegnare|🎨', 'costruire|🏗️', 'guardare|👀', 'giocare|🎲', 'lanciare|🤾',
-    'abbracciare|🤗', 'cercare|🔍', 'lavare|🧽', 'guidare|🚘', 'aprire|🔓', 'suonare|🎶',
-    'ruggire|🦖', 'miagolare|😺',
+    'mangiare|👄🍴', 'bere|👄🥤', 'dormire|😴', 'correre|🏃', 'nuotare|🏊‍♂️',
+    'ballare|💃', 'cantare|🧑‍🎤', 'ridere|😆', 'piangere|😭', 'camminare|🚶',
+    'costruire|🔨🧱', 'guardare|👀',
+    'abbracciare|🫂', 'cercare|🔍', 'lavare|🧽🫧', 'suonare|🎶',
   ]},
 ];
 

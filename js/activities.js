@@ -2,7 +2,7 @@
 // che si risolve con il numero di errori.
 import { h, E, wait, shuffle, pick, itemPic, itemLabel, renderScene, tileEl, micBlock, celebrate, praise, PHRASES } from './ui.js';
 import { say, sfx, stop } from './audio.js';
-import { ITEMS } from './data/grammar.js';
+import { ITEMS, looksLike } from './data/grammar.js';
 import { markItem } from './store.js';
 
 const nextBtn = (onclick) => h('button', { class: 'btn primary round big', onclick }, E('➡️'));
@@ -47,7 +47,7 @@ export async function find(ctx) {
     const distract = shuffle(pool.filter((x) => x.id !== target.id && x.type === target.type));
     const seen = new Set([vk(target)]);
     const opts = [target];
-    for (const d of distract) { if (!seen.has(vk(d))) { seen.add(vk(d)); opts.push(d); } if (opts.length >= nOpt) break; }
+    for (const d of distract) { if (!seen.has(vk(d)) && !opts.some((o) => looksLike(o.id, d.id))) { seen.add(vk(d)); opts.push(d); } if (opts.length >= nOpt) break; }
     mistakes += await new Promise(async (resolve) => {
       let errs = 0, done = false;
       stage.innerHTML = '';
@@ -194,7 +194,7 @@ export async function scene(ctx) {
     const opts = [s];
     for (let k = 0; k < 80 && opts.length < 3; k++) {
       const d = ctx.makeSentence();
-      if (d && !opts.some((o) => o.sig === d.sig || o.text === d.text)) {
+      if (d && !opts.some((o) => o.sig === d.sig || o.text === d.text || o.tiles.some((a) => d.tiles.some((b) => looksLike(a.id, b.id))))) {
         const shares = d.tiles.some((t, j) => s.tiles[j] && s.tiles[j].emoji === t.emoji);
         if (shares || k > 40) opts.push(d);
       }
@@ -246,7 +246,7 @@ export async function build(ctx) {
       const nWrong = s.tiles.length <= 2 ? 1 : 2;
       for (let k = 0; k < 60 && pool.length < s.tiles.length + nWrong; k++) {
         const o = ctx.makeSentence();
-        const cand = o && o.tiles.find((x) => x.emoji !== '🟰' && !pool.some((y) => y.t.text === x.text || y.t.emoji === x.emoji));
+        const cand = o && o.tiles.find((x) => x.emoji !== '🟰' && !pool.some((y) => y.t.text === x.text || y.t.emoji === x.emoji || looksLike(y.t.id, x.id)));
         if (cand) pool.push({ t: cand, real: false });
       }
       const tilesWrap = h('div', { class: 'tiles' });

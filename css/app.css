@@ -107,6 +107,26 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
 .word-card .label .art { color: var(--ink2); font-weight: 500; }
 .word-card.tappable:active { transform: scale(.97); }
 
+.emoji.duo { font-size: .62em; white-space: nowrap; }
+.tile .emoji.duo { font-size: 38px; line-height: 54px; }
+.many { font-family: var(--emoji); font-size: 30px; line-height: 54px; white-space: nowrap; }
+.equals-sign { font-family: var(--font); font-weight: 700; color: var(--ink2); }
+.pair { display: flex; align-items: center; gap: 6px; }
+.pair .emoji { font-size: 44px; }
+.size-pic { display: inline-flex; align-items: flex-end; gap: .08em; width: 1em; height: 1em; justify-content: center; vertical-align: middle; }
+.size-pic i { display: block; border-radius: .06em; background: #d5dbe4; }
+.size-pic .a { width: .62em; height: .62em; }
+.size-pic .b { width: .26em; height: .26em; }
+.size-pic.big .a, .size-pic.small .b { background: var(--orange); }
+.tile .size-pic { font-size: 54px; }
+.prep-pic { display: inline-block; position: relative; width: 1em; height: 1em; vertical-align: middle; font-size: 54px; }
+.scene .prep-pic { font-size: .8em; }
+.prep-pic i { position: absolute; display: block; }
+.prep-pic .box { left: .15em; top: .33em; width: .7em; height: .36em; border: .07em solid #8d6e63; border-radius: .06em; }
+.prep-pic .ball { left: .37em; width: .26em; height: .26em; border-radius: 50%; background: var(--red); }
+.prep-pic.su .ball { top: .04em; }
+.prep-pic.in .ball { top: .38em; }
+.prep-pic.sotto .ball { top: .73em; }
 .pic .blob { display: inline-block; width: 1em; height: 1em; border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%; box-shadow: inset -10px -14px 0 rgba(0,0,0,.12), 0 6px 0 rgba(0,0,0,.08); }
 .fx-big { transform: scale(1.35); }
 .fx-small { transform: scale(.45); }

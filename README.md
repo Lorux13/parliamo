@@ -4,10 +4,10 @@ App per bambini (7 anni circa) per imparare a **parlare** italiano anche senza s
 immagini, voce, ripetizione con il microfono e frasi costruite con tessere colorate.
 
 ## Cosa contiene
-- **408 parole ed espressioni** in 21 categorie (saluti, persone, gatti, dinosauri, Lego e giochi, basket e sport, cibo, colori, numeri 1–20, corpo, casa, vestiti, natura, animali, veicoli, scuola, emozioni, aggettivi, azioni…).
-- **12 mondi, 113 tappe** che si sbloccano una dopo l'altra.
-- **Motore grammaticale**: genera frasi sempre nuove e corrette (articoli il/lo/la/l'/i/gli/le, plurali irregolari, accordo degli aggettivi, 33 verbi coniugati, preposizioni articolate).
-- **7 livelli di frase**: chi fa → chi fa cosa → com'è → frasi con aggettivi → plurali e numeri → io/tu/noi e "mi piace" → dove (sopra/sotto/dentro).
+- **350 parole ed espressioni**, ognuna con un'icona non ambigua, in 21 categorie (saluti, persone, gatti, dinosauri, Lego e giochi, basket e sport, cibo, colori, numeri 1–20, corpo, casa, vestiti, natura, animali, veicoli, scuola, emozioni, aggettivi, azioni…).
+- **12 mondi, 108 tappe** che si sbloccano una dopo l'altra.
+- **Motore grammaticale**: genera frasi sempre nuove e corrette (articoli il/lo/la/l'/i/gli/le, plurali irregolari, accordo degli aggettivi, 17 azioni coniugate, preposizioni articolate).
+- **7 livelli di frase**: chi fa → chi fa cosa → com'è → frasi con aggettivi → plurali e numeri → io/tu e "mi piace" → dove (sopra/sotto/dentro).
 - **Attività**: ascolta e ripeti, trova l'immagine, memory, dillo tu, ascolta la frase (karaoke), quale disegno?, costruisci la frase, dilla tu.
 - **Ripasso intelligente** delle parole sbagliate più spesso.
 - **Album di adesivi**, stelle, mascotte.
