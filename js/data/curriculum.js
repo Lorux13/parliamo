@@ -55,15 +55,15 @@ export const WORLDS = WORLDS_DEF.map((w, wi) => {
     if (s.k === 'w') {
       t.items = PARTS[s.cat][s.part];
       t.icon = cat.icon; t.color = cat.color; t.title = cat.name;
-      // Dalla 4a tappa ogni gruppo di parole finisce costruendo frasi con le icone
-      t.acts = TAPPE.length < 3 ? ['learn', 'find', 'memory', 'speak']
+      // Ogni gruppo di parole fa anche costruire frasi con le icone, fin dalla prima tappa
+      t.acts = TAPPE.length < 3 ? ['learn', 'find', 'build', 'memory', 'speak']
         : TAPPE.length % 3 === 0 ? ['learn', 'find', 'memory', 'build', 'speak'] : ['learn', 'find', 'build', 'speak'];
     } else if (s.k === 's') {
       t.icon = '💬'; t.color = '#26a69a'; t.title = 'Frasi: ' + LEVEL_INFO[s.lvl].name;
       t.acts = ['listen', 'scene', 'build', 'speakS'];
     } else {
       t.icon = '🔁'; t.color = '#78909c'; t.title = 'Ripasso';
-      t.acts = ['find', 'scene', 'speak'];
+      t.acts = ['find', 'scene', 'build', 'speak'];
     }
     TAPPE.push(t); tappe.push(t);
   }

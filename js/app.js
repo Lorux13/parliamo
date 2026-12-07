@@ -1,6 +1,6 @@
 import { h, E, wait, shuffle, confetti, celebrate, toast, PHRASES, ALL_APP_PHRASES } from './ui.js';
 import { say, stop, sfx, audioCtx, loadRecordedKeys, hasRecording, saveRecording, deleteRecording, record, italianVoices, micSupported } from './audio.js';
-import { state, save, completeTappa, totalStars, pickReview, resetAll } from './store.js';
+import { state, save, completeTappa, totalStars, pickReview, resetAll, saveResume } from './store.js';
 import { ITEMS, BY_CAT, makeSentence, LEVEL_INFO } from './data/grammar.js';
 import { CATEGORIES } from './data/words.js';
 import { WORLDS, TAPPE, knownBefore, maxLevelBefore } from './data/curriculum.js';
@@ -63,12 +63,14 @@ function mapScreen(scrollTo) {
     w.tappe.forEach((t, i) => {
       const locked = t.idx > state.unlocked;
       const stars = state.stars[t.idx] || 0;
+      const half = state.resume[t.idx];
       let icon = t.icon;
       if (t.k === 's') icon = LEVEL_INFO[t.lvl].icon.split(/(?=\p{Extended_Pictographic})/u)[0] || '💬';
       const node = h('button', { class: 'node' + (locked ? ' locked' : '') + (t.idx === state.unlocked ? ' current' : ''), style: { '--c': t.color } },
         E(icon),
         t.k !== 'w' ? h('span', { class: 'kind' }, t.k === 's' ? '💬' : '🔁') : null,
-        !locked && stars ? h('span', { class: 'stars' }, '⭐'.repeat(stars)) : null);
+        !locked && stars ? h('span', { class: 'stars' }, '⭐'.repeat(stars)) : null,
+        half && !stars ? h('span', { class: 'half' }, t.acts.map((_, k) => h('i', { class: k < half.act ? 'on' : '' }))) : null);
       node.addEventListener('click', () => {
         if (locked) { sfx.no(); node.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], { duration: 300 }); return; }
         sfx.pop(); runTappa(t);
@@ -124,8 +126,12 @@ async function runTappa(t) {
     stage, helper);
   show(s);
 
-  let mistakes = 0;
-  for (let i = 0; i < t.acts.length; i++) {
+  // Se la tappa era stata lasciata a metà, riparte dall'attività raggiunta
+  const saved = state.resume[t.idx];
+  const first = saved && saved.act < t.acts.length ? saved.act : 0;
+  let mistakes = first ? saved.mistakes : 0;
+  bar.style.width = (first / t.acts.length) * 100 + '%';
+  for (let i = first; i < t.acts.length; i++) {
     if (token !== lessonToken) return;
     const act = t.acts[i];
     // Intro dell'attività
@@ -139,6 +145,7 @@ async function runTappa(t) {
       progress: (f) => { if (token === lessonToken) bar.style.width = ((i + f) / t.acts.length) * 100 + '%'; },
     };
     mistakes += await ACTIVITIES[act](ctx);
+    if (token === lessonToken && i + 1 < t.acts.length) saveResume(t.idx, i + 1, mistakes);
   }
   if (token !== lessonToken) return;
   bar.style.width = '100%';
@@ -215,6 +222,10 @@ function parentsScreen(tab = 'progress') {
   ({ progress: pProgress, voice: pVoice, settings: pSettings, guide: pGuide })[tab](body);
 }
 
+function confirmReset() {
+  if (confirm('Ricominciare da zero? Stelle, adesivi e tappe completate verranno cancellati. Le registrazioni della tua voce e le impostazioni restano.')) resetAll();
+}
+
 function pProgress(body) {
   const done = Object.keys(state.stars).length;
   const known = knownBefore(state.unlocked);
@@ -242,6 +253,9 @@ function pProgress(body) {
       hardest.length ? h('div', { class: 'cat-chips' }, hardest.map(([id, s]) => h('span', { class: 'chip' }, `${ITEMS[id] ? ITEMS[id].emoji + ' ' + ITEMS[id].text : id} — ${s.w} errori`)))
         : h('p', {}, 'Nessun errore registrato finora. 👏'),
       h('p', { style: { color: '#5c677d' } }, 'Le tappe "Ripasso" 🔁 ripropongono automaticamente queste parole.')),
+    h('div', { class: 'pcard' }, h('h3', {}, 'Ricomincia da zero'),
+      h('p', {}, "I progressi restano salvati su questo dispositivo anche chiudendo l'app. Si cancellano solo con questo tasto (o cancellando i dati del sito in Chrome)."),
+      h('button', { class: 'pbtn danger', onclick: confirmReset }, '🗑️ Azzera i progressi')),
   );
 }
 
@@ -317,7 +331,7 @@ function pSettings(body) {
       deferredInstall ? h('p', {}, h('button', { class: 'pbtn', onclick: async () => { deferredInstall.prompt(); deferredInstall = null; } }, '📲 Installa sulla schermata Home')) : null,
       h('div', { class: 'field' },
         h('button', { class: 'pbtn ghost', onclick: () => { state.unlocked = TAPPE.length - 1; save(); toast('Tutte le tappe sbloccate'); } }, '🔓 Sblocca tutte le tappe'),
-        h('button', { class: 'pbtn danger', onclick: () => { if (confirm('Cancellare tutti i progressi? Le registrazioni della tua voce restano.')) resetAll(); } }, '🗑️ Azzera progressi'))),
+        h('button', { class: 'pbtn danger', onclick: confirmReset }, '🗑️ Azzera progressi'))),
   );
 }
 
@@ -326,7 +340,7 @@ function pGuide(body) {
   body.append(h('div', { class: 'pcard', html: `
     <h3>Come funziona</h3>
     <p>L'app contiene <b>${tot} parole ed espressioni</b> in ${CATEGORIES.length} categorie, organizzate in <b>${WORLDS.length} mondi</b> e <b>${TAPPE.length} tappe</b>. Le frasi sono generate da un motore grammaticale, quindi sono sempre diverse: migliaia di combinazioni corrette (articoli, plurali, accordi, verbi coniugati).</p>
-    <p><b>Tappe parole</b>: 👂 ascolta e ripeti → 🔎 trova l'immagine → 🃏 memory → 🗣️ dillo tu.<br>
+    <p><b>Tappe parole</b>: 👂 ascolta e ripeti → 🔎 trova l'immagine → 🧩 costruisci la frase → 🃏 memory (in alcune) → 🗣️ dillo tu.<br>
     <b>Tappe frasi</b> 💬: 👂 ascolta la frase → 🖼️ quale disegno? → 🧩 costruisci la frase → 🗣️ dilla tu.<br>
     <b>Ripasso</b> 🔁: ripropone le parole sbagliate più spesso o non viste da tempo.</p>
     <p>Livelli delle frasi: ${Object.entries(LEVEL_INFO).map(([k, v]) => `${k}. ${v.name}`).join(' · ')}.</p>

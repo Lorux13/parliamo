@@ -81,6 +81,9 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
 @keyframes pulse { 50% { transform: scale(1.08); } }
 @keyframes ring { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
 .node .stars { position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); font-size: 22px; white-space: nowrap; font-family: var(--emoji); }
+.node .half { position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; }
+.node .half i { width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 2px solid #43c463; }
+.node .half i.on { background: #43c463; }
 .node .kind { position: absolute; top: -10px; right: -10px; font-size: 26px; background: #fff; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-family: var(--emoji); }
 .trophy-node { font-size: 64px; }
 

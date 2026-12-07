@@ -10,27 +10,43 @@ const DEFAULTS = {
   minutes: 0,
   days: {},               // 'YYYY-MM-DD' -> minuti
   spoken: 0,              // quante volte ha provato a parlare
+  resume: {},             // idx -> { act, mistakes }: tappe lasciate a metà
 };
 
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s) return { ...DEFAULTS, ...s, settings: { ...DEFAULTS.settings, ...(s.settings || {}) } };
+    if (s) return { ...structuredClone(DEFAULTS), ...s, settings: { ...DEFAULTS.settings, ...(s.settings || {}) } };
   } catch (e) { /* dati corrotti: riparte da zero */ }
   return structuredClone(DEFAULTS);
 }
 
 export const state = load();
 export function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-export function resetAll() { localStorage.removeItem(KEY); location.reload(); }
+// Azzera i progressi ma conserva le impostazioni (le registrazioni vocali stanno altrove)
+export function resetAll() {
+  localStorage.setItem(KEY, JSON.stringify({ ...structuredClone(DEFAULTS), settings: state.settings }));
+  location.reload();
+}
+
+// Chiede al browser di non cancellare i dati se la memoria del tablet si riempie
+navigator.storage?.persist?.().catch(() => {});
+
+// Ricorda a quale attività si è arrivati in una tappa non finita
+export function saveResume(idx, act, mistakes) {
+  state.resume[idx] = { act, mistakes };
+  save();
+}
 
 export function markItem(id, ok) {
   const s = state.itemStats[id] || (state.itemStats[id] = { r: 0, w: 0, t: 0 });
   if (ok) s.r++; else s.w++;
   s.t = Date.now();
+  save();
 }
 
 export function completeTappa(idx, stars, sticker) {
+  delete state.resume[idx];
   state.stars[idx] = Math.max(state.stars[idx] || 0, stars);
   if (state.unlocked <= idx) state.unlocked = idx + 1;
   if (sticker && !state.stickers.includes(sticker)) state.stickers.push(sticker);
